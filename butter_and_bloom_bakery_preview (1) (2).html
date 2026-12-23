@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Butter & Bloom Bakery</title>
+<style>
+:root{--cream:#fff8ed;--ink:#34251f;--brown:#75452f;--rose:#e9a6a0;--gold:#e8b95c;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:#fffaf2;position:sticky;top:0;z-index:5;border-bottom:1px solid #eadbca}
+.nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:23px;font-weight:bold;color:var(--brown)}.logo span{color:#c77d65}
+nav{display:flex;gap:22px;align-items:center}nav a{color:var(--ink);text-decoration:none;font:600 14px Arial}nav a:hover{color:#bd6d55}
+.cart-pill{border:0;background:var(--brown);color:white;padding:10px 15px;border-radius:30px;font-weight:bold;cursor:pointer}
+.hero{max-width:1120px;margin:30px auto 24px;padding:30px 22px;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.eyebrow{font:700 12px Arial;letter-spacing:2px;color:#b56c55;text-transform:uppercase}
+.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.02;margin:14px 0;color:#4d3025}
+.hero p{font:16px/1.7 Arial;color:#705d52;max-width:460px}
+.primary{display:inline-block;background:#a95e48;color:white;border:0;border-radius:28px;padding:14px 22px;text-decoration:none;font:700 14px Arial;cursor:pointer;margin-top:12px}
+.hero-art{min-height:330px;border-radius:48% 48% 18px 18px;background:radial-gradient(circle at 50% 40%,#f9dfb0 0 24%,transparent 25%),linear-gradient(145deg,#f3c7a4,#d78c72);display:grid;place-items:center;position:relative;overflow:hidden}
+.hero-art:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#fff0d5;opacity:.45;right:-60px;top:-75px}
+.cake{font-size:150px;filter:drop-shadow(0 16px 12px #80462b35);z-index:1}
+.sticker{position:absolute;bottom:22px;left:20px;background:#fff8ed;padding:12px 16px;border-radius:14px;font:700 13px Arial;transform:rotate(-5deg);z-index:2}
+.section{max-width:1120px;margin:30px auto;padding:10px 22px 28px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+.section h2{font-size:34px;margin:4px 0;color:#4d3025}.sub{font:14px Arial;color:#806b5e}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+.filter{border:1px solid #dfc8b5;background:transparent;color:#684b3d;padding:9px 15px;border-radius:22px;cursor:pointer;font:600 13px Arial}
+.filter.active,.filter:hover{background:#75452f;color:white;border-color:#75452f}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product{background:#fffdf9;border:1px solid #f0e2d4;border-radius:17px;overflow:hidden;box-shadow:0 8px 24px #6e44200c;display:flex;flex-direction:column}
+.product-art{height:155px;display:grid;place-items:center;font-size:83px;background:linear-gradient(135deg,#f8e4cc,#f3cdbb)}
+.product:nth-child(2n) .product-art{background:linear-gradient(135deg,#f7e9bd,#edc58e)}
+.product-info{padding:15px;display:flex;flex-direction:column;flex:1}
+.product h3{margin:0 0 6px;font-size:19px}.product p{font:13px/1.5 Arial;color:#806f64;margin:0 0 14px;flex:1}
+.buy-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font:700 16px Arial;color:#8c4f39}.add{border:0;border-radius:20px;background:#75452f;color:white;padding:9px 12px;cursor:pointer;font:700 12px Arial}.add:hover{background:#a95e48}
+.story{background:#f1dfca;border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.story h2{margin-top:0}.story p{font:15px/1.7 Arial;color:#705d52}.story-art{font-size:100px;text-align:center}
+footer{background:#4d3025;color:#fff4e7;padding:30px 22px;text-align:center;font:13px Arial}
+.overlay{display:none;position:fixed;inset:0;background:#21150fc9;z-index:10;align-items:center;justify-content:center;padding:18px}
+.overlay.show{display:flex}.cart-panel{background:#fffaf2;width:min(480px,100%);max-height:85vh;overflow:auto;border-radius:18px;padding:22px}
+.cart-top{display:flex;justify-content:space-between;align-items:center}.cart-top h2{margin:0}.close{border:0;background:#eadbca;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:18px}
+.cart-items{margin:15px 0}.cart-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eadbca;font:14px Arial}
+.qty button{border:0;background:#eadbca;border-radius:50%;width:24px;height:24px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font:700 18px Arial;padding:12px 0}
+.checkout{width:100%;margin:8px 0 0}.empty{font:14px Arial;color:#806f64;padding:18px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#34251f;color:white;padding:12px 18px;border-radius:25px;font:13px Arial;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1}
+@media(max-width:800px){.products{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{min-height:250px}.story{grid-template-columns:1fr}}
+@media(max-width:520px){nav{display:none}.products{grid-template-columns:1fr 1fr}.product-art{height:120px;font-size:65px}.product-info{padding:11px}.product h3{font-size:16px}.buy-row{align-items:flex-start;flex-direction:column}.hero{padding-top:15px}.section h2{font-size:29px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo">Butter <span>&</span> Bloom 🥐</div>
+  <nav><a href="#home">HOME</a><a href="#menu">OUR MENU</a><a href="#story">OUR STORY</a></nav>
+  <button class="cart-pill" onclick="openCart()">🛍 Basket <span id="cartCount">0</span></button>
+</div></header>
+<main>
+<section class="hero" id="home">
+  <div><div class="eyebrow">Fresh from our little oven</div>
+    <h1>A little<br> sweetness in<br> every bite.</h1>
+    <p>Small-batch bakes, warm buttery layers and happy little treats. Made fresh, shared with love.</p>
+    <a class="primary" href="#menu">Explore the menu →</a>
+  </div>
+  <div class="hero-art"><div class="cake">🎂</div><div class="sticker">BAKED WITH LOVE ♡</div></div>
+</section>
+<section class="section" id="menu">
+  <div class="section-head"><div><div class="eyebrow">The good stuff</div><h2>Freshly baked favourites</h2><div class="sub">Pick a treat and add it to your basket.</div></div></div>
+  <div class="filters">
+    <button class="filter active" onclick="filterMenu('All',this)">All treats</button>
+    <button class="filter" onclick="filterMenu('Cakes',this)">Cakes</button>
+    <button class="filter" onclick="filterMenu('Pastries',this)">Pastries</button>
+    <button class="filter" onclick="filterMenu('Cookies',this)">Cookies</button>
+  </div>
+  <div class="products" id="products">
+    <article class="product" data-category="Cakes"><div class="product-art">🍓</div><div class="product-info"><h3>Strawberry Cloud Cake</h3><p>Soft vanilla sponge, cream and fresh strawberry.</p><div class="buy-row"><span class="price">₹180</span><button class="add" onclick="addToCart(1)">Add to basket +</button></div></div></article>
+    <article class="product" data-category="Pastries"><div class="product-art">🥐</div><div class="product-info"><h3>Butter Croissant</h3><p>Golden, flaky layers with a buttery centre.</p><div class="buy-row"><span class="price">₹95</span><button class="add" onclick="addToCart(2)">Add to basket +</button></div></div></article>
+    <article class="product" data-category="Cookies"><div class="product-art">🍪</div><div class="product-info"><h3>Choco Chip Cookie</h3><p>Chewy cookie loaded with chocolate chips.</p><div class="buy-row"><span class="price">₹70</span><button class="add" onclick="addToCart(3)">Add to basket +</button></div></div></article>
+    <article class="product" data-category="Cakes"><div class="product-art">🧁</div><div class="product-info"><h3>Vanilla Dream Cupcake</h3><p>Fluffy vanilla cupcake with a swirl of frosting.</p><div class="buy-row"><span class="price">₹85</span><button class="add" onclick="addToCart(4)">Add to basket +</button></div></div></article>
+    <article class="product" data-category="Pastries"><div class="product-art">🥧</div><div class="product-info"><h3>Apple Crumble Tart</h3><p>Sweet apple filling with a crisp golden top.</p><div class="buy-row"><span class="price">₹120</span><button class="add" onclick="addToCart(5)">Add to basket +</button></div></div></article>
+    <article class="product" data-category="Cookies"><div class="product-art">🍫</div><div class="product-info"><h3>Double Choco Bite</h3><p>Rich cocoa cookie for chocolate lovers.</p><div class="buy-row"><span class="price">₹80</span><button class="add" onclick="addToCart(6)">Add to basket +</button></div></div></article>
+    <article class="product" data-category="Cakes"><div class="product-art">🍰</div><div class="product-info"><h3>Classic Cheesecake</h3><p>Creamy baked cheesecake on a biscuit base.</p><div class="buy-row"><span class="price">₹160</span><button class="add" onclick="addToCart(7)">Add to basket +</button></div></div></article>
+    <article class="product" data-category="Pastries"><div class="product-art">🥨</div><div class="product-info"><h3>Cinnamon Swirl</h3><p>Soft pastry rolled with cinnamon sugar.</p><div class="buy-row"><span class="price">₹90</span><button class="add" onclick="addToCart(8)">Add to basket +</button></div></div></article>
+  </div>
+</section>
+<section class="section" id="story"><div class="story"><div><div class="eyebrow">A warm little story</div><h2>Made slowly. Enjoyed happily.</h2><p>At Butter & Bloom, we believe the best moments come with a fresh bake and a cup of something warm. This sample shop page is a demo, so the basket works locally in your browser.</p><a class="primary" href="#menu">Find your favourite</a></div><div class="story-art">🍞 🥖 ☕</div></div></section>
+</main>
+<footer>Butter & Bloom Bakery · A little sweetness goes a long way.</footer>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+ <div class="cart-panel"><div class="cart-top"><h2>Your basket 🧺</h2><button class="close" onclick="closeCart()">×</button></div>
+ <div id="cartItems" class="cart-items"><div class="empty">Your basket is waiting for something sweet.</div></div>
+ <div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
+ <button class="primary checkout" onclick="checkout()">Place demo order</button>
+ <p class="sub">Demo only — no payment or real order will be made.</p>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const menu=[
+{id:1,name:"Strawberry Cloud Cake",price:180},{id:2,name:"Butter Croissant",price:95},
+{id:3,name:"Choco Chip Cookie",price:70},{id:4,name:"Vanilla Dream Cupcake",price:85},
+{id:5,name:"Apple Crumble Tart",price:120},{id:6,name:"Double Choco Bite",price:80},
+{id:7,name:"Classic Cheesecake",price:160},{id:8,name:"Cinnamon Swirl",price:90}
+];
+let basket={};
+function money(n){return "₹"+n.toLocaleString("en-IN")}
+function addToCart(id){basket[id]=(basket[id]||0)+1;updateCart();showToast("Added a little sweetness to your basket!")}
+function updateCart(){
+ const count=Object.values(basket).reduce((a,b)=>a+b,0);
+ document.getElementById("cartCount").textContent=count;
+ const lines=menu.filter(p=>basket[p.id]).map(p=>`<div class="cart-line"><div><strong>${p.name}</strong><br>${money(p.price)} each</div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button> ${basket[p.id]} <button onclick="changeQty(${p.id},1)">+</button></div></div>`).join("");
+ document.getElementById("cartItems").innerHTML=lines||'<div class="empty">Your basket is waiting for something sweet.</div>';
+ const total=menu.reduce((sum,p)=>sum+p.price*(basket[p.id]||0),0);
+ document.getElementById("cartTotal").textContent=money(total);
+}
+function changeQty(id,delta){basket[id]=(basket[id]||0)+delta;if(basket[id]<=0)delete basket[id];updateCart()}
+function openCart(){document.getElementById("cartOverlay").classList.add("show")}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+function checkout(){
+ const count=Object.values(basket).reduce((a,b)=>a+b,0);
+ if(!count){showToast("Add a treat to your basket first.");return}
+ alert("Thank you! Your demo order has been placed. No real order or payment was made.");
+ basket={};updateCart();closeCart();
+}
+function filterMenu(category,button){
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));button.classList.add("active");
+ document.querySelectorAll(".product").forEach(card=>card.style.display=(category==="All"||card.dataset.category===category)?"flex":"none");
+}
+let toastTimer;
+function showToast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1800)}
+</script>
+</body>
+</html>
